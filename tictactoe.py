@@ -38,14 +38,15 @@ class TicTacToe:
             self.game_over()
         self.count += 1
 
+        if self.count % 2 == 0:
+            print("Player X turn: ")
+        else: print("Player O turn: ")
         self.print_board()
 
     def print_board(self):
         for row in range(3):
             print(self.board[row])
-        if self.count % 2 == 0:
-            print("Player X turn: ")
-        else: print("Player O turn: ")
+
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
@@ -61,7 +62,7 @@ class TicTacToe:
         for row in range(3):
             if self.board[row][0] == '_':
                 continue
-            if self.board[row][0] == 'X' and self.board[row][1] == 'X' and self.board[row][2] == 'X':
+            if self.board[row][0] == self.board[row][1] == self.board[row][2]:
                 return True
         return False
 
