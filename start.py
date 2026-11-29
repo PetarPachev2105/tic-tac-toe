@@ -8,12 +8,14 @@ game = TicTacToe(player1, player2)
 
 if __name__ == "__main__":
     print("Tic Tac Toe Starting...")
+    for row in range(3):
+        print(game.board[row])
 
     while game.result is None:
         try:
             x = int(input("Row: "))
             y = int(input("Column: "))
-        except ValueError: print("Please enter a valid row and column")
+        except ValueError: print("Please enter a valid integer")
         else: game.make_move(x, y)
 
 
