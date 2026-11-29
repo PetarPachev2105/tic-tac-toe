@@ -10,10 +10,13 @@ if __name__ == "__main__":
     print("Tic Tac Toe Starting...")
 
     while game.result is None:
-        x = int(input("Row: "))
-        y = int(input("Column: "))
+        try:
+            x = int(input("Row: "))
+            y = int(input("Column: "))
+        except ValueError: print("Please enter a valid row and column")
+        else: game.make_move(x, y)
 
-        game.make_move(x, y)
+
 
     print(f"Result: {game.result}")
 
