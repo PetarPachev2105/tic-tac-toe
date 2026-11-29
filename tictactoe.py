@@ -15,6 +15,10 @@ class TicTacToe:
 
     def make_move(self, x, y):
         # TODO: check if occupied
+        if self.board[x][y] != '_':
+            print('Invalid move')
+            return
+
         # TODO: if x and y in [0,1,2]
         # TODO: if result = None
 
@@ -27,13 +31,15 @@ class TicTacToe:
 
     def print_board(self):
         # TODO: ...
+        for row in range(3):
+            print(self.board[row])
         pass
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
 
         if has_winner:
-            self.result = '1' if self.count % 2 == 0 else '2'
+            self.result = 'X is winner' if self.count % 2 == 0 else 'O is winner'
             return
 
         if self.count == 8:
