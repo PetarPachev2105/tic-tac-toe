@@ -14,8 +14,11 @@ if __name__ == "__main__":
 
     while game.result is None:
         try:
-            x = int(input("Row: "))
-            y = int(input("Column: "))
+            move = int(input("Make move: "))
+            x = move // 3
+            y = move % 3
+            # x = int(input("Row: "))
+            # y = int(input("Column: "))
         except ValueError: print("Please enter a valid integer")
         else: game.make_move(x, y)
 
