@@ -14,12 +14,20 @@ class TicTacToe:
         self.player2 = player2
 
     def make_move(self, x, y):
-        # TODO: check if occupied
-        if self.board[x][y] != '_':
-            print('Invalid move')
-            return
 
         # TODO: if x and y in [0,1,2]
+        if x < 0 or x > 2 or y < 0 or y > 2:
+            print("Invalid move, index out of bounds")
+            print("Try again: (Possible values for row,col [0,1,2])")
+            return
+
+        # TODO: check if occupied
+        if self.board[x][y] == "X" or self.board[x][y] == "O":
+            print('Invalid move, the field has already been filled')
+            print("Try again: ")
+            return
+
+
         # TODO: if result = None
 
         self.board[x][y] = 'X' if self.count % 2 == 0 else 'O'
@@ -30,10 +38,8 @@ class TicTacToe:
         self.print_board()
 
     def print_board(self):
-        # TODO: ...
         for row in range(3):
             print(self.board[row])
-        pass
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
