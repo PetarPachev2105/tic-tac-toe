@@ -15,9 +15,6 @@ class TicTacToe:
 
     def make_move(self, x, y):
 
-        if x is None or y is None:
-            print("Please enter coordinates")
-
         # TODO: if x and y in [0,1,2]
         if x < 0 or x > 2 or y < 0 or y > 2:
             print("Invalid move, index out of bounds")
@@ -38,10 +35,14 @@ class TicTacToe:
             self.game_over()
         self.count += 1
 
-        if self.count % 2 == 0:
-            print("Player X turn: ")
-        else: print("Player O turn: ")
         self.print_board()
+
+        if self.result is None:
+            if self.count % 2 == 0:
+                print("Player X turn: ")
+            else:
+                print("Player O turn: ")
+
 
     def print_board(self):
         for row in range(3):

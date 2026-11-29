@@ -10,6 +10,7 @@ if __name__ == "__main__":
     print("Tic Tac Toe Starting...")
     for row in range(3):
         print(game.board[row])
+    print("Player X turn: ")
 
     while game.result is None:
         try:
