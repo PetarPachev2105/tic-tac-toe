@@ -45,9 +45,9 @@ class TicTacToe:
 
         if self.result is None:
             if self.count % 2 == 0:
-                print("Player X turn: ")
+                print("\nPlayer X turn: ")
             else:
-                print("Player O turn: ")
+                print("\nPlayer O turn: ")
 
 
     def print_board(self):
@@ -59,7 +59,14 @@ class TicTacToe:
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
 
         if has_winner:
-            self.result = 'X is winner' if self.count % 2 == 0 else 'O is winner'
+            # self.result = 'X is winner' if self.count % 2 == 0 else 'O is winner'
+            if self.count % 2 == 0:
+                self.result = "Player X wins!"
+                self.player1.increment_score()
+            else:
+                self.result = "Player O wins!"
+                self.player2.increment_score()
+
             return
 
         if self.count == 8:
