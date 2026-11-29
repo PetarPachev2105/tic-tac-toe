@@ -10,8 +10,8 @@ if __name__ == "__main__":
     print("Tic Tac Toe Starting...")
 
     while game.result is None:
-        x = input("Row: ")
-        y = input("Column: ")
+        x = int(input("Row: "))
+        y = int(input("Column: "))
 
         game.make_move(x, y)
 
