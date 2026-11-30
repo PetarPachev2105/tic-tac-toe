@@ -23,14 +23,20 @@ class TicTacToe:
         self.print_board()
 
     def print_board(self):
-        # TODO: ...
-        pass
+        print("\n \n")
+        for row in self.board:
+            symbols_in_row = ""
+            for symbol in row:
+                symbols_in_row += f"{symbol} "
+            print(symbols_in_row)
+        print("\n \n")
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
 
         if has_winner:
             self.result = '1' if self.count % 2 == 0 else '2'
+            self.print_board()
             return
 
         if self.count == 8:
