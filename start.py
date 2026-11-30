@@ -15,10 +15,7 @@ if __name__ == "__main__":
 
         game.make_move(x, y)
 
-    print(f"\nResult: {game.result}")
+    print("Player 1 wins" if game.result == "1" else "Player 2 wins")
 
 
-
-# TODO: finish make_move
-# TODO: finish print_board
 # TODO: add something from you
