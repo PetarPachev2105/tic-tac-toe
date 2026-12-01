@@ -1,5 +1,0 @@
-1) in tictactoe.py => check_columns => 51 line if self.board[0][col] == self.board[col][col] == self.board[2][col]:
-self.board[col][col] changed to self.board[1][col]
-2) in player.py =>     def __init__(self, name): changed to     def __init__(self, name, score):
-3) parse inputs to int
-4) line 57 if self.board[row][0] == 'X' and self.board[row][1] == 'X' and self.board[row][2] == 'X': removed == "X"
