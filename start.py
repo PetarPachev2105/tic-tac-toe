@@ -7,11 +7,13 @@ player2 = Player("O")
 game = TicTacToe(player1, player2)
 
 if __name__ == "__main__":
+    print("Tic Tac Toe Starting...")
 
     while game.result is None:
-        x,y = game.enter_input()
+        x = input("Row: ")
+        y = input("Column: ")
 
-        game.make_move(x,y)
+        game.make_move(x, y)
 
     print(f"Result: {game.result}")
 
