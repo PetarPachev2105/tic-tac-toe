@@ -9,8 +9,22 @@ class TicTacToe:
         self.result = None
         self.player1 = player1
         self.player2 = player2
+    
+    def enter_input(self):
+        x = int(input("Row: "))
+        y = int(input("Column: "))
+        if x not in range(3) or y not in range(3):
+            print("out of board")
+            return self.enter_input() 
+        return x, y
 
-    def make_move(self, x, y):
+    def make_move(self, x,y):
+        
+        if self.count > 0:
+            if self.board[x][y] != '_':
+                print("occupied")
+                return self.enter_input
+
         # TODO: check if occupied
         # TODO: if x and y in [0,1,2]
         # TODO: if result = None
@@ -23,8 +37,8 @@ class TicTacToe:
         self.print_board()
 
     def print_board(self):
-        # TODO: ...
-        pass
+        for i in range(3):
+            print(self.board[i], "\n")
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
@@ -40,7 +54,7 @@ class TicTacToe:
         for row in range(3):
             if self.board[row][0] == '_':
                 continue
-            if self.board[row][0] == 'X' and self.board[row][1] == 'X' and self.board[row][2] == 'X':
+            if self.board[row][0] == self.board[row][1] == self.board[row][2]:
                 return True
         return False
 
@@ -48,7 +62,7 @@ class TicTacToe:
         for col in range(3):
             if self.board[0][col] == '_':
                 continue
-            if self.board[0][col] == self.board[col][col] == self.board[2][col]:
+            if self.board[0][col] == self.board[1][col] == self.board[2][col]:
                 return True
         return False
 
