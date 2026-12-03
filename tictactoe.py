@@ -11,9 +11,12 @@ class TicTacToe:
         self.player2 = player2
 
     def make_move(self, x, y):
-        # TODO: check if occupied
-        # TODO: if x and y in [0,1,2]
-        # TODO: if result = None
+        if x not in [0, 1, 2] or y not in [0, 1, 2]:
+            print("The coordinates you have entered are not valid.")
+            return
+        if self.board[x][y] != "_":
+            print("The cell is already taken, select another one.")
+            return
 
         self.board[x][y] = 'X' if self.count % 2 == 0 else 'O'
         if self.count >= 4:
@@ -23,14 +26,20 @@ class TicTacToe:
         self.print_board()
 
     def print_board(self):
-        # TODO: ...
-        pass
+        print("\n \n")
+        for row in self.board:
+            symbols_in_row = ""
+            for symbol in row:
+                symbols_in_row += f"{symbol} "
+            print(symbols_in_row)
+        print("\n \n")
 
     def game_over(self):
         has_winner = self.check_rows() or self.check_columns() or self.check_diagonals()
 
         if has_winner:
             self.result = '1' if self.count % 2 == 0 else '2'
+            self.print_board()
             return
 
         if self.count == 8:
@@ -40,7 +49,7 @@ class TicTacToe:
         for row in range(3):
             if self.board[row][0] == '_':
                 continue
-            if self.board[row][0] == 'X' and self.board[row][1] == 'X' and self.board[row][2] == 'X':
+            if self.board[row][0] == self.board[row][1] == self.board[row][2]:
                 return True
         return False
 
