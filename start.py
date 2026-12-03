@@ -16,8 +16,7 @@ if __name__ == "__main__":
         game.make_move(x, y)
 
     print(f"Result: {game.result}")
-
-
+    game.save_score()
 
 # TODO: finish make_move
 # TODO: finish print_board
